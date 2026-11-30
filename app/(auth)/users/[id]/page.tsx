@@ -1,5 +1,6 @@
 /* ────────── imports ────────── */
 "use client";
+import WithdrawDestinationsCard from "@/components/admin/WithdrawDestinationsCard";
 import AdjustBalanceCard from "@/components/admin/AdjustBalanceCard";
 import CopyBtn from "@/components/admin/CopyBtn";
 import EditableUserInfo from "@/components/admin/EditableUserInfo";
@@ -165,6 +166,8 @@ export default function AdminUserDetailsPage() {
         <AdjustBalanceCard user={user} />
 
         {/* ────────── key stats ────────── */}
+        <WithdrawDestinationsCard key={id} id={id} />
+
         <section className="grid grid-cols-2 gap-4 md:grid-cols-4">
           <div className="rounded-2xl border border-white/10 bg-[#0E1014] p-4">
             <div className="text-xs uppercase tracking-wide text-white/50">

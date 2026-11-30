@@ -203,6 +203,25 @@ export const adminUsersApi = apiSlice.injectEndpoints({
       providesTags: ["AdminUsers"],
     }),
 
+    getUserWithdrawDestinations: builder.query<
+      { destinations: Partial<Record<"BINANCE_PAY" | "TRC20", string>> },
+      string
+    >({
+      query: (id) => "/admin/users/" + id + "/withdraw-destinations",
+      providesTags: ["AdminUsers"],
+    }),
+    updateUserWithdrawDestination: builder.mutation<
+      { destinations: Partial<Record<"BINANCE_PAY" | "TRC20", string>> },
+      { id: string; network: "BINANCE_PAY" | "TRC20"; destination: string }
+    >({
+      query: ({ id, ...body }) => ({
+        url: "/admin/users/" + id + "/withdraw-destinations",
+        method: "PATCH",
+        body,
+      }),
+      invalidatesTags: ["AdminUsers"],
+    }),
+
     /* ────────── flags: active / withdraw-block / block ────────── */
     setUserFlags: builder.mutation<
       { success: boolean; user: AdminUserRow },
@@ -316,6 +335,8 @@ export const adminUsersApi = apiSlice.injectEndpoints({
 export const {
   useGetAllUsersQuery,
   useGetUserByIdQuery,
+  useGetUserWithdrawDestinationsQuery,
+  useUpdateUserWithdrawDestinationMutation,
   useGetUserTransactionsQuery,
   useSetUserFlagsMutation,
   useUpdateUserProfileMutation,
